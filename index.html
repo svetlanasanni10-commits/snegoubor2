@@ -1129,7 +1129,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         </div>
 
         <div class="admin-hint">
-          <b>Важно:</b> заявки сохраняются в этом браузере (localStorage) и одновременно отправляются в Google Таблицу. Чтобы видеть заявки со всех устройств — открывайте вашу Google Таблицу. Если таблица не заполняется — проверьте, что в коде указан правильный <code>APPS_SCRIPT_URL</code>.
+          <b>Важно:</b> заявки сохраняются в этом браузере (localStorage) и одновременно отправляются в Google Таблицу. Чтобы видеть заявки со всех устройств — открывайте вашу Google Таблицу.
         </div>
       </div>
 
@@ -1142,10 +1142,9 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   'use strict';
 
   /* ============================================================
-     ВСТАВЬТЕ СЮДА URL ВАШЕГО ВЕБ-ПРИЛОЖЕНИЯ APPS SCRIPT
-     Он выглядит так: https://script.google.com/macros/s/AKfycb.../exec
+     URL ВАШЕГО ВЕБ-ПРИЛОЖЕНИЯ APPS SCRIPT (уже вставлен)
      ============================================================ */
-  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlIUbwQx6gwVhbNGItdxrmhKgg6_fsmS_FNhFLh_eQ4lQcf2cbjOLuq5Kj3M7iQkWd/exec'; // ← ВСТАВЬТЕ СЮДА
+  var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxx3cdIdB3pObKAzSA427daol3-geiLtdhK6Cv3D8wYaqo_0Y4eeCRB52iqUZkzYS-W/exec';
 
   function $(id){ return document.getElementById(id); }
   function num(el){
@@ -1316,7 +1315,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     arr.unshift(lead);
     saveLeads(arr);
 
-    // Дублируем в Google Таблицу (и в ВК, если настроено в Apps Script)
     sendToGoogle(lead);
 
     return lead;
