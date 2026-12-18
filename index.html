@@ -302,7 +302,7 @@ td.price{font-weight:800;color:var(--blue);white-space:nowrap}
 .field{margin-bottom:18px}
 .field label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
 .field .hint{display:block;font-size:13px;color:var(--gray);font-weight:500;margin-top:6px;line-height:1.4}
-input[type=text],input[type=tel],input[type=number],input[type=email],input[type=password],select,textarea{
+input[type=text],input[type=tel],input[type=number],input[type=email],input[type=password],input[type=date],select,textarea{
   width:100%;font-family:inherit;font-size:16px;color:var(--dark);
   padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
   transition:border-color .15s ease,box-shadow .15s ease;
@@ -1030,6 +1030,11 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
           </div>
 
           <div>
+            <label for="fDate">Желаемая дата</label>
+            <input type="date" id="fDate" name="date">
+            <span class="hint">Можно оставить пустым — согласуем по телефону</span>
+          </div>
+          <div>
             <label for="fTime">Удобное время</label>
             <select id="fTime" name="time">
               <option value="Как можно скорее">Как можно скорее</option>
@@ -1039,7 +1044,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
               <option value="Выходные">Выходные</option>
             </select>
           </div>
-          <div>
+          <div class="full">
             <label for="fUrgency">Срочность</label>
             <select id="fUrgency" name="urgency">
               <option value="Обычная">Обычная</option>
@@ -1492,6 +1497,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
       phone: phone.value.trim(),
       address: address.value.trim(),
       service: serviceEl ? serviceEl.value : 'Разовая чистка',
+      date: $('fDate').value || '',
       time: $('fTime').value,
       urgency: $('fUrgency').value,
       summary: $('fCalcSummary').value.trim(),
@@ -1677,7 +1683,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         '<td><b>' + escapeHtml(l.name) + '</b><small>' + escapeHtml(l.phone) + '</small></td>' +
         '<td>' + escapeHtml(l.address) + '</td>' +
         '<td>' + escapeHtml(l.service) + '<small>' + escapeHtml(l.urgency) + '</small></td>' +
-        '<td>' + escapeHtml(l.time) + '</td>' +
+        '<td>' + escapeHtml(l.date ? l.date : '') + (l.date ? '<small>' : '') + escapeHtml(l.time) + '</td>' +
         '<td>' + (summaryHtml || '<small>—</small>') + '</td>' +
         '<td>' +
           '<select class="status-select '+statusClass(l.status)+'" data-action="status" data-id="'+escapeHtml(l.id)+'">' +
@@ -1728,10 +1734,10 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   $('adminExport').addEventListener('click', function(){
     var leads = loadLeads();
     if (!leads.length) { alert('Заявок пока нет.'); return; }
-    var headers = ['Дата','Имя','Телефон','Адрес','Услуга','Срочность','Время','Участок в ограде, м²','Дорожки, пог. м','За оградой, м²','Вывоз снега','Крыша','Итог, ₽','Статус','Комментарий'];
+    var headers = ['Дата','Имя','Телефон','Адрес','Услуга','Срочность','Дата услуги','Время','Участок в ограде, м²','Дорожки, пог. м','За оградой, м²','Вывоз снега','Крыша','Итог, ₽','Статус','Комментарий'];
     var rows = leads.map(function(l){
       return [
-        formatDate(l.createdAt), l.name, l.phone, l.address, l.service, l.urgency, l.time,
+        formatDate(l.createdAt), l.name, l.phone, l.address, l.service, l.urgency, l.date||'', l.time,
         l.areaIn||0, l.pathsIn||0, l.areaOut||0, l.snow||0, l.roof||0, l.total||0,
         statusLabel(l.status), (l.summary||'').replace(/\n/g,'; ')
       ];
