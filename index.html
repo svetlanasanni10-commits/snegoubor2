@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Чистка снега на участке — быстро и без вашего участия</title>
-<meta name="description" content="Чистка снега на частных территориях: разовая уборка и сезонный абонемент. Выезд после снегопада, фиксированная цена, фотоотчёт до/после.">
+<meta name="description" content="Чистка снега на частных территориях: разовая уборка, ручной вывоз снега, чистка крыши и дорожек. Выезд после снегопада, фиксированная цена, фотоотчёт до/после.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -321,7 +321,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .zone{
   background:#fff;border:1px dashed #b9cbe6;border-radius:14px;padding:18px;margin-bottom:18px;
 }
-.zone h4{font-size:15px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.zone h4{font-size:15px;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .zone h4 .tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--blue);background:var(--blue-soft);padding:3px 8px;border-radius:6px}
 .zone .zone-note{font-size:13px;color:var(--gray);margin-bottom:14px}
 .zone-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -335,10 +335,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .check-row .check-body{flex:1}
 .check-row .check-title{font-size:15px;font-weight:700}
 .check-row .check-price{font-size:13px;color:var(--gray)}
-.qty{margin-top:10px;display:none;align-items:center;gap:10px}
-.qty.show{display:flex}
-.qty label{font-size:13px;font-weight:700;color:var(--dark-2);margin:0}
-.qty input{width:88px;padding:10px 12px;font-size:15px}
 
 /* Результат */
 .result{
@@ -371,24 +367,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 .step p{font-size:14.5px;color:var(--gray)}
 @media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.steps-grid{grid-template-columns:1fr}}
-
-/* ---------- Абонемент ---------- */
-.subscribe{
-  background:linear-gradient(135deg,var(--blue) 0%,#1554b8 100%);color:#fff;
-  border-radius:24px;padding:44px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;
-}
-.subscribe h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.subscribe p{color:#dbeafe;font-size:16px;margin-top:12px}
-.sub-list{list-style:none;margin-top:18px;display:grid;gap:8px;font-size:15px;color:#e8f1fb}
-.sub-list li{display:flex;gap:10px;align-items:flex-start}
-.sub-list li::before{content:'✓';font-weight:800;color:#fff;flex:none}
-.sub-form{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:24px}
-.sub-form h3{font-size:16px;font-weight:800;margin-bottom:6px}
-.sub-form p{font-size:13.5px;color:#dbeafe;margin:0 0 16px}
-.sub-form input{background:#fff;border-color:transparent;margin-bottom:12px}
-.sub-form .btn{margin-top:4px}
-.sub-form .fine{font-size:12px;color:#bfdbfe;margin-top:12px}
-@media(max-width:860px){.subscribe{grid-template-columns:1fr;padding:30px 22px;gap:26px}}
 
 /* ---------- FAQ ---------- */
 .faq{background:var(--white)}
@@ -525,7 +503,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 .admin-close:hover{background:var(--ice-2)}
 .admin-body{padding:26px}
 
-/* Экран входа */
 .admin-login{max-width:380px;margin:10px auto 0;text-align:center}
 .admin-login .lock{
   width:56px;height:56px;border-radius:16px;background:var(--blue-soft);color:var(--blue);
@@ -536,7 +513,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 .admin-login input{margin-bottom:12px;text-align:center}
 .admin-error{color:#dc2626;font-size:13.5px;font-weight:600;margin-top:10px;min-height:18px}
 
-/* Панель */
 .admin-toolbar{
   display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;
   margin-bottom:20px;
@@ -637,7 +613,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
       <div>
         <div class="hero-badge"><span class="dot"></span> Выезд после снегопада — в течение 3 часов</div>
         <h1>Чистка снега на вашем участке — <span>быстро и без вашего участия</span></h1>
-        <p class="lead">Приедем после снегопада, расчистим участок, дорожки и подъезд, пришлём фотоотчёт до/после. Фиксированная цена и сезонный абонемент — вы просто занимаетесь домом, а не лопатой.</p>
+        <p class="lead">Приедем после снегопада, расчистим участок, дорожки и подъезд, пришлём фотоотчёт до/после. Фиксированная цена и ручной вывоз снега — вы просто занимаетесь домом, а не лопатой.</p>
         <div class="hero-actions">
           <a href="#form" class="btn btn-primary">Оставить заявку</a>
           <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
@@ -645,7 +621,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <div class="hero-facts">
           <div class="fact"><b>3 часа</b><span>срочный выезд</span></div>
           <div class="fact"><b>от 20 ₽/м²</b><span>участок в ограде</span></div>
-          <div class="fact"><b>−20%</b><span>сезонный абонемент</span></div>
+          <div class="fact"><b>25 ₽/пог. м</b><span>дорожки</span></div>
           <div class="fact"><b>Фото</b><span>отчёт до/после</span></div>
         </div>
       </div>
@@ -734,9 +710,9 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <p>Стоимость из калькулятора не меняется после выезда. Никаких «плюс за сложность» без согласования.</p>
       </div>
       <div class="card">
-        <div class="ico">🗓</div>
-        <h3>Сезонный абонемент</h3>
-        <p>Уборка после каждого снегопада по графику и со скидкой 20%. Не нужно каждый раз звонить и договариваться.</p>
+        <div class="ico">🧤</div>
+        <h3>Ручной вывоз снега</h3>
+        <p>Аккуратно убираем снег с участка и вывозим за пределы территории — фиксированная доплата к заказу.</p>
       </div>
       <div class="card">
         <div class="ico">📷</div>
@@ -776,28 +752,28 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <tbody>
           <tr>
             <td><b>Разовая чистка участка</b></td>
-            <td>Участок в ограде и за оградой, дорожки отдельной строкой</td>
+            <td>Участок в ограде, участок за оградой, дорожки отдельной строкой</td>
             <td class="price">от 20 ₽/м²</td>
           </tr>
           <tr>
-            <td><b>Сезонный абонемент</b></td>
-            <td>Уборка после каждого снегопада, скидка 20% и приоритетный выезд</td>
-            <td class="price">от 16 ₽/м²</td>
+            <td><b>Чистка дорожек</b></td>
+            <td>Дорожки в ограде и за оградой — считаются по погонным метрам</td>
+            <td class="price">25 ₽ / пог. м</td>
           </tr>
           <tr>
-            <td><b>Чистка крыши</b></td>
-            <td>Сброс снега с кровли, уборка сосулек по согласованию</td>
-            <td class="price">от 600 ₽</td>
+            <td><b>Чистка участка за оградой</b></td>
+            <td>До 20 м² — 500 ₽; 21–50 м² — 25 ₽/м²; от 50 м² — 15 ₽/м²</td>
+            <td class="price">от 15 ₽/м²</td>
           </tr>
           <tr>
-            <td><b>Расчистка парковки</b></td>
-            <td>Парковочная зона, подъезд к воротам, разворотная площадка</td>
-            <td class="price">от 25 ₽/м²</td>
+            <td><b>Уборка снега с крыши</b></td>
+            <td>Сброс снега с кровли, уборка сосулек по согласованию — доплата к заказу</td>
+            <td class="price">1000 ₽</td>
           </tr>
           <tr>
-            <td><b>Вывоз снега</b></td>
-            <td>Погрузка и вывоз за пределы участка за каждый выезд</td>
-            <td class="price">300 ₽ / выезд</td>
+            <td><b>Ручной вывоз снега</b></td>
+            <td>Погрузка и вывоз за пределы участка — доплата к заказу</td>
+            <td class="price">300 ₽</td>
           </tr>
         </tbody>
       </table>
@@ -818,14 +794,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
     <div class="calc-grid">
       <div class="calc-panel">
-        <h3>1. Услуга и срочность</h3>
-        <div class="field">
-          <label>Тип услуги</label>
-          <div class="seg" id="serviceSeg">
-            <label><input type="radio" name="service" value="once" checked><span>Разовая чистка<br><small style="font-weight:500;color:var(--gray)">коэф. 1,0</small></span></label>
-            <label><input type="radio" name="service" value="season"><span>Сезонный абонемент<br><small style="font-weight:500;color:var(--gray)">коэф. 0,8</small></span></label>
-          </div>
-        </div>
+        <h3>1. Срочность</h3>
         <div class="field">
           <label>Срочность</label>
           <div class="seg" id="urgencySeg">
@@ -852,11 +821,17 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
         <h3>3. Зона «за оградой»</h3>
         <div class="zone">
-          <h4>За оградой <span class="tag">25 ₽/м²</span></h4>
-          <p class="zone-note">Включает весь участок за забором, в том числе дорожки. Дорожки отдельно не вводятся — уже входят в площадь.</p>
-          <div class="field" style="margin-bottom:0">
-            <label for="outArea">Площадь участка снаружи забора, м²</label>
-            <input type="number" id="outArea" min="0" step="1" placeholder="например, 150" value="0" inputmode="numeric">
+          <h4>За оградой <span class="tag">до 20 м² — 500 ₽ · 21–50 м² — 25 ₽/м² · 50+ м² — 15 ₽/м²</span></h4>
+          <p class="zone-note">Укажите площадь участка снаружи забора. Дорожки за оградой считаются отдельно ниже.</p>
+          <div class="zone-row">
+            <div class="field" style="margin-bottom:0">
+              <label for="outArea">Площадь участка снаружи забора, м²</label>
+              <input type="number" id="outArea" min="0" step="1" placeholder="например, 150" value="0" inputmode="numeric">
+            </div>
+            <div class="field" style="margin-bottom:0">
+              <label for="outPaths">Дорожки за оградой, пог. м</label>
+              <input type="number" id="outPaths" min="0" step="1" placeholder="например, 30" value="0" inputmode="numeric">
+            </div>
           </div>
         </div>
 
@@ -864,23 +839,15 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <label class="check-row">
           <input type="checkbox" id="optSnow" value="1">
           <div class="check-body">
-            <div class="check-title">Вывоз снега</div>
-            <div class="check-price">300 ₽ за каждый выезд с вывозом</div>
-            <div class="qty" id="qtySnowWrap">
-              <label for="qtySnow">Количество выездов</label>
-              <input type="number" id="qtySnow" min="1" step="1" value="1" inputmode="numeric">
-            </div>
+            <div class="check-title">Ручной вывоз снега</div>
+            <div class="check-price">+300 ₽ к итоговой сумме</div>
           </div>
         </label>
         <label class="check-row">
           <input type="checkbox" id="optRoof" value="1">
           <div class="check-body">
             <div class="check-title">Уборка снега с крыши</div>
-            <div class="check-price">600 ₽ за каждую уборку</div>
-            <div class="qty" id="qtyRoofWrap">
-              <label for="qtyRoof">Количество уборок</label>
-              <input type="number" id="qtyRoof" min="1" step="1" value="1" inputmode="numeric">
-            </div>
+            <div class="check-price">+1000 ₽ к итоговой сумме</div>
           </div>
         </label>
       </div>
@@ -891,14 +858,16 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <div class="result-break">
           <div class="row"><span>В ограде</span><b id="breakIn">0 ₽</b></div>
           <div class="row indent"><span>участок</span><b id="breakInArea">0 ₽</b></div>
-          <div class="row indent"><span>дорожки</span><b id="breakInPaths">0 ₽</b></div>
+          <div class="row indent"><span>дорожки в ограде</span><b id="breakInPaths">0 ₽</b></div>
           <div class="row"><span>За оградой</span><b id="breakOut">0 ₽</b></div>
+          <div class="row indent"><span>участок за оградой</span><b id="breakOutArea">0 ₽</b></div>
+          <div class="row indent"><span>дорожки за оградой</span><b id="breakOutPaths">0 ₽</b></div>
           <div class="row"><span>Доп. опции</span><b id="breakOpts">0 ₽</b></div>
-          <div class="row indent"><span>вывоз снега</span><b id="breakSnow">0 ₽</b></div>
+          <div class="row indent"><span>ручной вывоз снега</span><b id="breakSnow">0 ₽</b></div>
           <div class="row indent"><span>крыша</span><b id="breakRoof">0 ₽</b></div>
         </div>
         <button type="button" class="btn btn-white btn-block" id="calcToForm">Оформить заявку с этой ценой</button>
-        <p class="result-note">Расчёт предварительный, точная цена — после уточнения деталей. Коэффициенты: разовая — 1,0; абонемент — 0,8; срочный выезд — 1,5.</p>
+        <p class="result-note">Расчёт предварительный, точная цена — после уточнения деталей. Коэффициент срочности: обычная — 1,0; срочный выезд — 1,5.</p>
       </aside>
     </div>
 
@@ -927,33 +896,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   </div>
 </section>
 
-<!-- ================= СЕЗОННЫЙ АБОНЕМЕНТ ================= -->
-<section style="padding-top:0">
-  <div class="container">
-    <div class="subscribe">
-      <div>
-        <h2>Сезонный абонемент — <br>чистый участок всю зиму</h2>
-        <p>Убираем снег после каждого снегопада по графику. Вы не звоните и не напоминаете — мы сами следим за погодой.</p>
-        <ul class="sub-list">
-          <li>Скидка 20% от разовой стоимости</li>
-          <li>Приоритетный выезд, в том числе в выходные</li>
-          <li>Фотоотчёт после каждой уборки</li>
-          <li>Фиксированная цена на весь сезон</li>
-        </ul>
-      </div>
-      <form class="sub-form" id="subForm">
-        <h3>Подписаться на уведомление «ожидается снегопад»</h3>
-        <p>Пришлём сообщение заранее, чтобы вы могли запланировать уборку или подключить абонемент.</p>
-        <label class="sr-only" for="subContact">Телефон или мессенджер</label>
-        <input type="tel" id="subContact" placeholder="Телефон или ник в ВК / MAX" required>
-        <button type="submit" class="btn btn-white btn-block">Подписаться на уведомление</button>
-        <p class="fine">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Отписаться можно в любой момент.</p>
-        <div class="form-success" id="subSuccess">Готово! Мы добавили вас в список и предупредим о снегопаде.</div>
-      </form>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FAQ ================= -->
 <section class="faq" id="faq">
   <div class="container">
@@ -964,19 +906,19 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     <div class="faq-list">
       <details open>
         <summary>Как быстро выезжаете после снегопада?</summary>
-        <div class="faq-body">В обычном режиме — в течение дня. При срочном выезде приезжаем в течение 3 часов после подтверждения заявки. В сезон абонемента выезд приоритетный: следим за прогнозом и выезжаем, как только снег перестал идти.</div>
+        <div class="faq-body">В обычном режиме — в течение дня. При срочном выезде приезжаем в течение 3 часов после подтверждения заявки. Следим за прогнозом и выезжаем, как только снег перестал идти.</div>
       </details>
       <details>
         <summary>Что если снегопад ночью?</summary>
-        <div class="faq-body">Ничего страшного. Утром вы просто видите чистый участок. Для абонементов мы отслеживаем погоду и планируем выезд автоматически. Если нужна уборка именно ночью — обсудим индивидуально.</div>
+        <div class="faq-body">Ничего страшного. Утром вы просто видите чистый участок. Мы отслеживаем погоду и планируем выезд автоматически. Если нужна уборка именно ночью — обсудим индивидуально.</div>
       </details>
       <details>
         <summary>Как происходит оплата?</summary>
-        <div class="faq-body">После выполнения работ: наличными, переводом или по счёту для управляющих компаний. Стоимость фиксируется до выезда и не меняется. Для сезонного абонемента возможна оплата частями.</div>
+        <div class="faq-body">После выполнения работ: наличными, переводом или по счёту для управляющих компаний. Стоимость фиксируется до выезда и не меняется.</div>
       </details>
       <details>
         <summary>Заключаете ли вы договор?</summary>
-        <div class="faq-body">Да. Для разовых работ оформляем заявку-договор, для абонемента — полноценный договор с графиком и фиксированной стоимостью. Все условия прописываем заранее.</div>
+        <div class="faq-body">Да. Оформляем заявку-договор с графиком и фиксированной стоимостью. Все условия прописываем заранее.</div>
       </details>
       <details>
         <summary>Какая у вас техника?</summary>
@@ -1024,8 +966,8 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
           <div class="full">
             <label>Тип услуги</label>
             <div class="radio-inline">
-              <label><input type="radio" name="fService" value="Разовая чистка" checked><span>Разово</span></label>
-              <label><input type="radio" name="fService" value="Сезонный абонемент"><span>Абонемент</span></label>
+              <label><input type="radio" name="fService" value="Разовая чистка" checked><span>Разовая чистка</span></label>
+              <label><input type="radio" name="fService" value="Срочный выезд"><span>Срочный выезд</span></label>
             </div>
           </div>
 
@@ -1054,7 +996,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
           <div class="full">
             <label for="fCalcSummary">Расчёт из калькулятора</label>
-            <textarea id="fCalcSummary" name="calcSummary" rows="4" placeholder="Заполнится автоматически после расчёта: площадь в ограде, дорожки, площадь за оградой, доп. опции, итоговая цена."></textarea>
+            <textarea id="fCalcSummary" name="calcSummary" rows="4" placeholder="Заполнится автоматически после расчёта: площадь в ограде, дорожки, площадь за оградой, дорожки за оградой, доп. опции, итоговая цена."></textarea>
             <span class="hint">Можно дополнить своими комментариями — например, где стоит техника или есть ли узкий въезд.</span>
           </div>
         </div>
@@ -1102,7 +1044,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     <div class="footer-grid">
       <div>
         <div class="logo"><span class="logo-mark">❄</span><span>СнегоУбор<span style="color:#5aa7ff">.</span>рф</span></div>
-        <p>Чистка снега на частных территориях: разовые работы и сезонные абонементы. Работаем по Московской области.</p>
+        <p>Чистка снега на частных территориях: разовые работы, ручной вывоз снега, чистка крыши и дорожек. Работаем по Московской области.</p>
         <div class="socials">
           <a href="https://vk.ru/id461815913" target="_blank" rel="noopener" aria-label="ВКонтакте">VK</a>
           <a href="https://max.ru/u/f9LHodD0cOIlz9yFTxbSzxV2KGLpjmTf5G5-KQftiVY1U14n1BoKZdFODO0" target="_blank" rel="noopener" aria-label="MAX">MAX</a>
@@ -1112,9 +1054,9 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
         <h4>Услуги</h4>
         <ul>
           <li><a href="#prices">Разовая чистка</a></li>
-          <li><a href="#prices">Сезонный абонемент</a></li>
+          <li><a href="#prices">Чистка дорожек</a></li>
           <li><a href="#prices">Чистка крыши</a></li>
-          <li><a href="#prices">Расчистка парковки</a></li>
+          <li><a href="#prices">Ручной вывоз снега</a></li>
         </ul>
       </div>
       <div>
@@ -1252,10 +1194,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     var v = parseFloat(el.value);
     return (isNaN(v) || v < 0) ? 0 : v;
   }
-  function qty(el){
-    var v = parseInt(el.value, 10);
-    return (isNaN(v) || v < 1) ? 1 : v;
-  }
   function fmt(n){ return Math.round(n).toLocaleString('ru-RU') + ' ₽'; }
   function getRadio(name){
     var el = document.querySelector('input[name="'+name+'"]:checked');
@@ -1330,18 +1268,17 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   var inArea   = $('inArea');
   var inPaths  = $('inPaths');
   var outArea  = $('outArea');
+  var outPaths = $('outPaths');
   var optSnow  = $('optSnow');
   var optRoof  = $('optRoof');
-  var qtySnow  = $('qtySnow');
-  var qtyRoof  = $('qtyRoof');
-  var qtySnowWrap = $('qtySnowWrap');
-  var qtyRoofWrap = $('qtyRoofWrap');
 
   var totalOut  = $('totalOut');
   var breakIn   = $('breakIn');
   var breakInArea = $('breakInArea');
   var breakInPaths= $('breakInPaths');
   var breakOut  = $('breakOut');
+  var breakOutArea = $('breakOutArea');
+  var breakOutPaths= $('breakOutPaths');
   var breakOpts = $('breakOpts');
   var breakSnow = $('breakSnow');
   var breakRoof = $('breakRoof');
@@ -1349,84 +1286,85 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
   var RATE_IN_AREA  = 20;
   var RATE_IN_PATH  = 25;
-  var RATE_OUT_AREA = 25;
-  var PRICE_SNOW    = 300;
-  var PRICE_ROOF    = 600;
+  var RATE_OUT_PATH = 25;
+  var PRICE_SNOW    = 300;   // ручной вывоз снега — просто +300 ₽
+  var PRICE_ROOF    = 1000;  // крыша — просто +1000 ₽
+
+  function outAreaPrice(area){
+    if (area <= 0) return 0;
+    if (area <= 20) return 500;
+    if (area <= 50) return area * 25;
+    return area * 15;
+  }
 
   function calc(){
-    var service = getRadio('service');
     var urgency = getRadio('urgency');
-    var serviceK = service === 'season' ? 0.8 : 1.0;
     var urgencyK = urgency === 'urgent' ? 1.5 : 1.0;
 
     var areaIn  = num(inArea);
     var pathsIn = num(inPaths);
     var areaOut = num(outArea);
+    var pathsOut = num(outPaths);
 
     var sumInArea  = areaIn * RATE_IN_AREA;
     var sumInPaths = pathsIn * RATE_IN_PATH;
     var sumIn      = sumInArea + sumInPaths;
-    var sumOut     = areaOut * RATE_OUT_AREA;
+
+    var sumOutArea  = outAreaPrice(areaOut);
+    var sumOutPaths = pathsOut * RATE_OUT_PATH;
+    var sumOut      = sumOutArea + sumOutPaths;
 
     var zones = sumIn + sumOut;
-    var zonesWithK = zones * serviceK * urgencyK;
+    var zonesWithK = zones * urgencyK;
 
-    var snowCount = optSnow.checked ? qty(qtySnow) : 0;
-    var roofCount = optRoof.checked ? qty(qtyRoof) : 0;
-    var sumSnow = snowCount * PRICE_SNOW;
-    var sumRoof = roofCount * PRICE_ROOF;
-    var sumOpts = sumSnow + sumRoof;
+    var snowAdd = optSnow.checked ? PRICE_SNOW : 0; // +300
+    var roofAdd = optRoof.checked ? PRICE_ROOF : 0; // +1000
+    var sumOpts = snowAdd + roofAdd;
 
     var total = zonesWithK + sumOpts;
 
     totalOut.innerHTML = 'от ' + fmt(total);
-    breakIn.textContent = fmt(sumIn * serviceK * urgencyK);
-    breakInArea.textContent = fmt(sumInArea * serviceK * urgencyK);
-    breakInPaths.textContent = fmt(sumInPaths * serviceK * urgencyK);
-    breakOut.textContent = fmt(sumOut * serviceK * urgencyK);
+    breakIn.textContent = fmt(sumIn * urgencyK);
+    breakInArea.textContent = fmt(sumInArea * urgencyK);
+    breakInPaths.textContent = fmt(sumInPaths * urgencyK);
+    breakOut.textContent = fmt(sumOut * urgencyK);
+    breakOutArea.textContent = fmt(sumOutArea * urgencyK);
+    breakOutPaths.textContent = fmt(sumOutPaths * urgencyK);
     breakOpts.textContent = fmt(sumOpts);
-    breakSnow.textContent = fmt(sumSnow);
-    breakRoof.textContent = fmt(sumRoof);
-
-    qtySnowWrap.classList.toggle('show', optSnow.checked);
-    qtyRoofWrap.classList.toggle('show', optRoof.checked);
+    breakSnow.textContent = fmt(snowAdd);
+    breakRoof.textContent = fmt(roofAdd);
 
     return {
-      service: service, urgency: urgency,
-      areaIn: areaIn, pathsIn: pathsIn, areaOut: areaOut,
-      snowChecked: optSnow.checked, snowCount: snowCount,
-      roofChecked: optRoof.checked, roofCount: roofCount,
+      urgency: urgency,
+      areaIn: areaIn, pathsIn: pathsIn,
+      areaOut: areaOut, pathsOut: pathsOut,
+      snowChecked: optSnow.checked,
+      roofChecked: optRoof.checked,
       total: total
     };
   }
 
   ['input','change'].forEach(function(evt){
-    [inArea,inPaths,outArea,optSnow,optRoof,qtySnow,qtyRoof].forEach(function(el){
+    [inArea,inPaths,outArea,outPaths,optSnow,optRoof].forEach(function(el){
       el.addEventListener(evt, calc);
     });
-    document.querySelectorAll('input[name="service"], input[name="urgency"]').forEach(function(el){
+    document.querySelectorAll('input[name="urgency"]').forEach(function(el){
       el.addEventListener(evt, calc);
     });
   });
 
-  function serviceLabel(v){ return v === 'season' ? 'Сезонный абонемент' : 'Разовая чистка'; }
   function urgencyLabel(v){ return v === 'urgent' ? 'Срочный выезд (до 3 часов)' : 'Обычная'; }
 
   calcToForm.addEventListener('click', function(){
     var d = calc();
-    var targetService = d.service === 'season' ? 'Сезонный абонемент' : 'Разовая чистка';
-    document.querySelectorAll('input[name="fService"]').forEach(function(r){
-      if (r.value === targetService) r.checked = true;
-    });
     $('fUrgency').value = urgencyLabel(d.urgency);
 
     var lines = [];
-    lines.push('Услуга: ' + serviceLabel(d.service));
     lines.push('Срочность: ' + urgencyLabel(d.urgency));
     lines.push('В ограде: участок ' + d.areaIn + ' м², дорожки ' + d.pathsIn + ' пог. м');
-    lines.push('За оградой: ' + d.areaOut + ' м² (включая дорожки)');
-    if (d.snowChecked) lines.push('Вывоз снега: ' + d.snowCount + ' выезд(ов)');
-    if (d.roofChecked) lines.push('Уборка крыши: ' + d.roofCount + ' уборок');
+    lines.push('За оградой: участок ' + d.areaOut + ' м², дорожки ' + d.pathsOut + ' пог. м');
+    if (d.snowChecked) lines.push('Ручной вывоз снега: да (+300 ₽)');
+    if (d.roofChecked) lines.push('Уборка крыши: да (+1000 ₽)');
     lines.push('Предварительная стоимость: от ' + Math.round(d.total).toLocaleString('ru-RU') + ' ₽');
 
     $('fCalcSummary').value = lines.join('\n');
@@ -1504,26 +1442,15 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
       areaIn: d.areaIn,
       pathsIn: d.pathsIn,
       areaOut: d.areaOut,
-      snow: d.snowChecked ? d.snowCount : 0,
-      roof: d.roofChecked ? d.roofCount : 0,
+      pathsOut: d.pathsOut,
+      snow: d.snowChecked ? 1 : 0,
+      roof: d.roofChecked ? 1 : 0,
       total: Math.round(d.total)
     });
 
     leadSuccess.classList.add('show');
     leadForm.querySelector('button[type="submit"]').textContent = 'Заявка отправлена';
     setTimeout(function(){ leadSuccess.classList.remove('show'); }, 8000);
-  });
-
-  /* ================= ПОДПИСКА ================= */
-  var subForm = $('subForm');
-  var subSuccess = $('subSuccess');
-  subForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var c = $('subContact');
-    if (!c.value.trim()) { c.focus(); return; }
-    subSuccess.classList.add('show');
-    $('subContact').value = '';
-    setTimeout(function(){ subSuccess.classList.remove('show'); }, 8000);
   });
 
   /* ================= УВЕДОМЛЕНИЕ О СНЕГОПАДЕ ================= */
@@ -1669,13 +1596,14 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
     adminTbody.innerHTML = leads.map(function(l){
       var summaryHtml = '';
-      if (l.areaIn || l.pathsIn || l.areaOut) {
-        summaryHtml += 'участок в ограде: ' + (l.areaIn||0) + ' м²<br>';
-        summaryHtml += 'дорожки: ' + (l.pathsIn||0) + ' пог. м<br>';
-        summaryHtml += 'за оградой: ' + (l.areaOut||0) + ' м²<br>';
+      if (l.areaIn || l.pathsIn) {
+        summaryHtml += 'в ограде: участок ' + (l.areaIn||0) + ' м², дорожки ' + (l.pathsIn||0) + ' пог. м<br>';
       }
-      if (l.snow) summaryHtml += 'вывоз снега: ' + l.snow + '<br>';
-      if (l.roof) summaryHtml += 'крыша: ' + l.roof + '<br>';
+      if (l.areaOut || l.pathsOut) {
+        summaryHtml += 'за оградой: участок ' + (l.areaOut||0) + ' м², дорожки ' + (l.pathsOut||0) + ' пог. м<br>';
+      }
+      if (l.snow) summaryHtml += 'ручной вывоз снега: да<br>';
+      if (l.roof) summaryHtml += 'крыша: да<br>';
       if (l.total) summaryHtml += '<b>≈ ' + l.total.toLocaleString('ru-RU') + ' ₽</b>';
 
       return '<tr data-id="'+escapeHtml(l.id)+'">' +
@@ -1734,11 +1662,11 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   $('adminExport').addEventListener('click', function(){
     var leads = loadLeads();
     if (!leads.length) { alert('Заявок пока нет.'); return; }
-    var headers = ['Дата','Имя','Телефон','Адрес','Услуга','Срочность','Дата услуги','Время','Участок в ограде, м²','Дорожки, пог. м','За оградой, м²','Вывоз снега','Крыша','Итог, ₽','Статус','Комментарий'];
+    var headers = ['Дата','Имя','Телефон','Адрес','Услуга','Срочность','Дата услуги','Время','Участок в ограде, м²','Дорожки в ограде, пог. м','Участок за оградой, м²','Дорожки за оградой, пог. м','Ручной вывоз снега','Крыша','Итог, ₽','Статус','Комментарий'];
     var rows = leads.map(function(l){
       return [
         formatDate(l.createdAt), l.name, l.phone, l.address, l.service, l.urgency, l.date||'', l.time,
-        l.areaIn||0, l.pathsIn||0, l.areaOut||0, l.snow||0, l.roof||0, l.total||0,
+        l.areaIn||0, l.pathsIn||0, l.areaOut||0, l.pathsOut||0, l.snow||0, l.roof||0, l.total||0,
         statusLabel(l.status), (l.summary||'').replace(/\n/g,'; ')
       ];
     });
