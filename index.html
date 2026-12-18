@@ -23,6 +23,9 @@
   --radius:16px;
   --shadow:0 8px 28px rgba(31,111,235,.10);
   --shadow-sm:0 2px 10px rgba(31,41,55,.06);
+  --new-year-red:#d62839;
+  --new-year-green:#1f7a4d;
+  --new-year-gold:#f2b705;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -30,6 +33,7 @@ body{
   font-family:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
   color:var(--dark);background:var(--white);line-height:1.55;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
@@ -39,6 +43,99 @@ section{padding:72px 0}
 .section-sub{color:var(--gray);font-size:17px;margin-top:12px;max-width:640px}
 .center{text-align:center}
 .center .section-sub{margin-left:auto;margin-right:auto}
+
+/* ================= НОВОГОДНИЙ СТИЛЬ ================= */
+.newyear-garland{
+  position:fixed;top:0;left:0;width:100%;height:14px;z-index:120;
+  display:flex;justify-content:space-around;pointer-events:none;
+}
+.newyear-garland span{
+  width:12px;height:12px;border-radius:50%;
+  box-shadow:0 0 10px currentColor,0 0 18px currentColor;
+  animation:garlandBlink 2s infinite ease-in-out;
+}
+.newyear-garland span:nth-child(5n+1){color:#ff3b30;background:#ff3b30;animation-delay:0s}
+.newyear-garland span:nth-child(5n+2){color:#ffcc00;background:#ffcc00;animation-delay:.3s}
+.newyear-garland span:nth-child(5n+3){color:#34c759;background:#34c759;animation-delay:.6s}
+.newyear-garland span:nth-child(5n+4){color:#007aff;background:#007aff;animation-delay:.9s}
+.newyear-garland span:nth-child(5n+5){color:#af52de;background:#af52de;animation-delay:1.2s}
+@keyframes garlandBlink{
+  0%,100%{opacity:.55;transform:translateY(0)}
+  50%{opacity:1;transform:translateY(2px)}
+}
+
+.snowfall{
+  position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;
+}
+.snowfall i{
+  position:absolute;top:-10px;color:#fff;opacity:.85;
+  text-shadow:0 0 6px rgba(255,255,255,.8);
+  animation:snowFall linear infinite;
+}
+@keyframes snowFall{
+  0%{transform:translateY(-10vh) translateX(0) rotate(0deg);opacity:0}
+  10%{opacity:.9}
+  100%{transform:translateY(110vh) translateX(40px) rotate(360deg);opacity:.2}
+}
+
+.newyear-banner{
+  background:linear-gradient(135deg,#0f4c81 0%,#1f6feb 55%,#d62839 100%);
+  color:#fff;border-radius:24px;padding:34px 28px;margin-bottom:44px;
+  position:relative;overflow:hidden;text-align:center;
+  box-shadow:0 18px 40px rgba(15,76,129,.28);
+}
+.newyear-banner::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 10% 20%,rgba(255,255,255,.18) 0 2px,transparent 3px),
+    radial-gradient(circle at 80% 30%,rgba(255,255,255,.16) 0 2px,transparent 3px),
+    radial-gradient(circle at 30% 80%,rgba(255,255,255,.14) 0 2px,transparent 3px),
+    radial-gradient(circle at 65% 70%,rgba(255,255,255,.12) 0 2px,transparent 3px);
+  background-size:120px 120px,140px 140px,160px 160px,180px 180px;
+  pointer-events:none;
+}
+.newyear-banner .ny-emoji{font-size:34px;margin-bottom:8px;display:block}
+.newyear-banner h2{
+  font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.02em;
+  line-height:1.15;position:relative;
+}
+.newyear-banner p{
+  margin-top:10px;font-size:15.5px;color:#e0f0ff;position:relative;
+}
+.newyear-banner .ny-btn{
+  margin-top:20px;position:relative;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--new-year-gold);color:#1f2937;font-weight:800;
+  padding:14px 26px;border-radius:12px;font-size:15px;
+  box-shadow:0 8px 20px rgba(242,183,5,.35);
+  transition:transform .12s ease,background .15s ease;
+}
+.newyear-banner .ny-btn:hover{background:#ffd23f;transform:translateY(-1px)}
+
+.hero .hero-badge{background:#fff;border:1px solid #dbe3ee}
+.hero h1{
+  background:linear-gradient(135deg,#0f4c81 0%,#1f6feb 55%,#d62839 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero h1 span{color:transparent}
+
+.card{position:relative}
+.card::after{
+  content:'❄';position:absolute;right:14px;top:12px;font-size:18px;opacity:.25;
+}
+.card:hover::after{opacity:.6}
+
+.newyear-chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:linear-gradient(135deg,#d62839,#ff6b6b);
+  color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em;
+  padding:6px 11px;border-radius:999px;
+  box-shadow:0 4px 12px rgba(214,40,57,.3);
+  white-space:nowrap;
+}
+@media(max-width:900px){.newyear-chip{display:none}}
+
+.footer{background:linear-gradient(180deg,#1f2937 0%,#0f4c81 100%)}
 
 /* ---------- Кнопки ---------- */
 .btn{
@@ -62,7 +159,7 @@ section{padding:72px 0}
 
 /* ---------- Шапка ---------- */
 .header{
-  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
 }
 .header-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
@@ -72,7 +169,49 @@ section{padding:72px 0}
   display:grid;place-items:center;color:#fff;font-size:18px;flex:none;
 }
 .nav{display:flex;gap:26px;font-size:15px;font-weight:600;color:var(--dark-2)}
+
+/* ---------- Снежный эффект на навигации ---------- */
+.nav a{
+  position:relative;
+  padding:6px 4px;
+  transition:color .18s ease;
+  overflow:visible;
+}
+.nav a::before{
+  content:'❄';
+  position:absolute;
+  left:50%;
+  top:-14px;
+  transform:translateX(-50%) scale(.4);
+  font-size:14px;
+  color:#9cc4ff;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .2s ease, transform .25s cubic-bezier(.2,.8,.2,1);
+}
+.nav a::after{
+  content:'';
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:-6px;
+  height:2px;
+  border-radius:2px;
+  background:linear-gradient(90deg, transparent, #9cc4ff, transparent);
+  opacity:0;
+  transform:scaleX(.4);
+  transition:opacity .2s ease, transform .25s ease;
+}
 .nav a:hover{color:var(--blue)}
+.nav a:hover::before{
+  opacity:1;
+  transform:translateX(-50%) scale(1) translateY(2px);
+}
+.nav a:hover::after{
+  opacity:1;
+  transform:scaleX(1);
+}
+
 .header-right{display:flex;align-items:center;gap:14px}
 .header-phone{font-weight:800;font-size:16px;white-space:nowrap}
 .header-phone:hover{color:var(--blue)}
@@ -95,7 +234,7 @@ section{padding:72px 0}
 }
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
 .hero-badge{
-  display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);
+  display:inline-flex;align-items:center;gap:8px;
   color:var(--dark-2);font-size:13px;font-weight:700;padding:8px 14px;border-radius:999px;
   box-shadow:var(--shadow-sm);margin-bottom:20px;
 }
@@ -103,7 +242,6 @@ section{padding:72px 0}
 .hero h1{
   font-size:clamp(30px,4.6vw,50px);font-weight:800;letter-spacing:-.03em;line-height:1.08;
 }
-.hero h1 span{color:var(--blue)}
 .hero p.lead{font-size:18px;color:var(--dark-2);margin-top:18px;max-width:520px}
 .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
 .hero-facts{display:flex;flex-wrap:wrap;gap:24px;margin-top:34px}
@@ -234,24 +372,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);bo
 @media(max-width:900px){.steps-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.steps-grid{grid-template-columns:1fr}}
 
-/* ---------- Отзывы ---------- */
-.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-.review{background:var(--ice);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-.review-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
-.avatar{
-  width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;
-  font-weight:800;font-size:17px;color:#fff;background:linear-gradient(135deg,var(--blue),#5aa7ff);
-}
-.review-head b{display:block;font-size:15px;font-weight:800}
-.review-head span{font-size:13px;color:var(--gray)}
-.review p{font-size:15px;color:var(--dark-2)}
-.review .stars{color:#f59e0b;font-size:14px;letter-spacing:2px;margin-bottom:10px}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-.ba-item{border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#fff}
-.ba-item .ba-cap{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--gray);padding:6px 10px;background:var(--ice-2)}
-.ba-item svg{display:block;width:100%;height:auto}
-@media(max-width:760px){.reviews-grid{grid-template-columns:1fr}}
-
 /* ---------- Абонемент ---------- */
 .subscribe{
   background:linear-gradient(135deg,var(--blue) 0%,#1554b8 100%);color:#fff;
@@ -321,7 +441,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 @media(max-width:560px){.form-card{padding:22px}}
 
 /* ---------- Футер ---------- */
-.footer{background:var(--dark);color:#d1d5db;padding:52px 0 28px}
+.footer{color:#d1d5db;padding:52px 0 28px}
 .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
 .footer h4{color:#fff;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px}
 .footer p,.footer a{font-size:14.5px;color:#9ca3af}
@@ -470,6 +590,17 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 </head>
 <body>
 
+<!-- ================= НОВОГОДНЯЯ ГИРЛЯНДА ================= -->
+<div class="newyear-garland" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<!-- ================= СНЕГОПАД ================= -->
+<div class="snowfall" id="snowfall" aria-hidden="true"></div>
+
 <!-- ================= ШАПКА ================= -->
 <header class="header">
   <div class="container header-inner">
@@ -485,6 +616,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-right">
+      <span class="newyear-chip">🎄 С наступающим!</span>
       <a href="#admin" class="admin-link" id="adminOpenLink">Кабинет</a>
       <a href="tel:+79332335661" class="header-phone">+7 (933) 233-56-61</a>
     </div>
@@ -493,73 +625,91 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
 
 <!-- ================= HERO ================= -->
 <section class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="hero-badge"><span class="dot"></span> Выезд после снегопада — в течение 3 часов</div>
-      <h1>Чистка снега на вашем участке — <span>быстро и без вашего участия</span></h1>
-      <p class="lead">Приедем после снегопада, расчистим участок, дорожки и подъезд, пришлём фотоотчёт до/после. Фиксированная цена и сезонный абонемент — вы просто занимаетесь домом, а не лопатой.</p>
-      <div class="hero-actions">
-        <a href="#form" class="btn btn-primary">Оставить заявку</a>
-        <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
-      </div>
-      <div class="hero-facts">
-        <div class="fact"><b>3 часа</b><span>срочный выезд</span></div>
-        <div class="fact"><b>от 20 ₽/м²</b><span>участок в ограде</span></div>
-        <div class="fact"><b>−20%</b><span>сезонный абонемент</span></div>
-        <div class="fact"><b>Фото</b><span>отчёт до/после</span></div>
-      </div>
+  <div class="container">
+    <div class="newyear-banner">
+      <span class="ny-emoji">🎄❄️🎅</span>
+      <h2>С наступающим Новым годом!</h2>
+      <p>Пусть ваш участок будет чистым, а праздник — без лопаты в руках. Забронируйте уборку снега заранее — в новогодние дни свободных окон мало.</p>
+      <a href="#form" class="ny-btn">🎁 Забронировать уборку</a>
     </div>
-    <div class="hero-media">
-      <div class="hero-photo" aria-label="Заснеженный участок и снегоуборочная техника">
-        <svg viewBox="0 0 640 480" role="img" aria-hidden="true">
-          <defs>
-            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#f8fbff"/>
-            </linearGradient>
-            <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f1fb"/>
-            </linearGradient>
-          </defs>
-          <rect width="640" height="480" fill="url(#sky)"/>
-          <rect x="60" y="190" width="170" height="130" fill="#ffffff" stroke="#c7d8ee" stroke-width="3"/>
-          <polygon points="50,190 145,120 240,190" fill="#1f6feb"/>
-          <rect x="105" y="240" width="42" height="80" fill="#dbeafe" stroke="#c7d8ee" stroke-width="3"/>
-          <rect x="170" y="225" width="40" height="40" fill="#dbeafe" stroke="#c7d8ee" stroke-width="3"/>
-          <g stroke="#c7d8ee" stroke-width="3">
-            <line x1="260" y1="270" x2="620" y2="270"/>
-            <line x1="280" y1="240" x2="280" y2="320"/>
-            <line x1="320" y1="240" x2="320" y2="320"/>
-            <line x1="360" y1="240" x2="360" y2="320"/>
-            <line x1="400" y1="240" x2="400" y2="320"/>
-            <line x1="440" y1="240" x2="440" y2="320"/>
-            <line x1="480" y1="240" x2="480" y2="320"/>
-            <line x1="520" y1="240" x2="520" y2="320"/>
-          </g>
-          <path d="M0,320 Q160,290 320,325 T640,315 L640,480 L0,480 Z" fill="url(#snow)"/>
-          <g transform="translate(330,300)">
-            <rect x="0" y="30" width="150" height="58" rx="10" fill="#1f6feb"/>
-            <rect x="30" y="6" width="78" height="34" rx="8" fill="#e8f1fb" stroke="#c7d8ee" stroke-width="3"/>
-            <circle cx="34" cy="96" r="20" fill="#1f2937"/>
-            <circle cx="34" cy="96" r="8" fill="#9ca3af"/>
-            <circle cx="118" cy="96" r="20" fill="#1f2937"/>
-            <circle cx="118" cy="96" r="8" fill="#9ca3af"/>
-            <path d="M-18,70 Q-38,60 -18,46 Q-2,38 8,52 L8,74 Q-4,80 -18,70Z" fill="#9ca3af"/>
-            <circle cx="-10" cy="60" r="10" fill="#d1d5db" stroke="#9ca3af" stroke-width="3"/>
-            <path d="M-18,50 Q-70,10 -120,-4" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
-            <circle cx="-95" cy="10" r="5" fill="#fff"/>
-            <circle cx="-60" cy="18" r="4" fill="#fff"/>
-            <circle cx="-125" cy="-8" r="6" fill="#fff"/>
-          </g>
-          <g fill="#ffffff" opacity=".9">
-            <circle cx="90" cy="60" r="5"/><circle cx="180" cy="95" r="4"/><circle cx="300" cy="55" r="5"/>
-            <circle cx="420" cy="85" r="4"/><circle cx="520" cy="50" r="5"/><circle cx="590" cy="120" r="4"/>
-            <circle cx="250" cy="140" r="3"/><circle cx="470" cy="150" r="3"/>
-          </g>
-        </svg>
+
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="dot"></span> Выезд после снегопада — в течение 3 часов</div>
+        <h1>Чистка снега на вашем участке — <span>быстро и без вашего участия</span></h1>
+        <p class="lead">Приедем после снегопада, расчистим участок, дорожки и подъезд, пришлём фотоотчёт до/после. Фиксированная цена и сезонный абонемент — вы просто занимаетесь домом, а не лопатой.</p>
+        <div class="hero-actions">
+          <a href="#form" class="btn btn-primary">Оставить заявку</a>
+          <a href="#calc" class="btn btn-ghost">Рассчитать стоимость</a>
+        </div>
+        <div class="hero-facts">
+          <div class="fact"><b>3 часа</b><span>срочный выезд</span></div>
+          <div class="fact"><b>от 20 ₽/м²</b><span>участок в ограде</span></div>
+          <div class="fact"><b>−20%</b><span>сезонный абонемент</span></div>
+          <div class="fact"><b>Фото</b><span>отчёт до/после</span></div>
+        </div>
       </div>
-      <div class="hero-chip">
-        <span class="ico">📸</span>
-        <span>Фотоотчёт до и после<br><span style="font-weight:500;color:var(--gray);font-size:12.5px">в ВК или MAX</span></span>
+      <div class="hero-media">
+        <div class="hero-photo" aria-label="Заснеженный участок и снегоуборочная техника">
+          <svg viewBox="0 0 640 480" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#f8fbff"/>
+              </linearGradient>
+              <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8f1fb"/>
+              </linearGradient>
+            </defs>
+            <rect width="640" height="480" fill="url(#sky)"/>
+            <rect x="60" y="190" width="170" height="130" fill="#ffffff" stroke="#c7d8ee" stroke-width="3"/>
+            <polygon points="50,190 145,120 240,190" fill="#1f6feb"/>
+            <rect x="105" y="240" width="42" height="80" fill="#dbeafe" stroke="#c7d8ee" stroke-width="3"/>
+            <rect x="170" y="225" width="40" height="40" fill="#dbeafe" stroke="#c7d8ee" stroke-width="3"/>
+            <g stroke="#c7d8ee" stroke-width="3">
+              <line x1="260" y1="270" x2="620" y2="270"/>
+              <line x1="280" y1="240" x2="280" y2="320"/>
+              <line x1="320" y1="240" x2="320" y2="320"/>
+              <line x1="360" y1="240" x2="360" y2="320"/>
+              <line x1="400" y1="240" x2="400" y2="320"/>
+              <line x1="440" y1="240" x2="440" y2="320"/>
+              <line x1="480" y1="240" x2="480" y2="320"/>
+              <line x1="520" y1="240" x2="520" y2="320"/>
+            </g>
+            <path d="M0,320 Q160,290 320,325 T640,315 L640,480 L0,480 Z" fill="url(#snow)"/>
+            <g transform="translate(330,300)">
+              <rect x="0" y="30" width="150" height="58" rx="10" fill="#1f6feb"/>
+              <rect x="30" y="6" width="78" height="34" rx="8" fill="#e8f1fb" stroke="#c7d8ee" stroke-width="3"/>
+              <circle cx="34" cy="96" r="20" fill="#1f2937"/>
+              <circle cx="34" cy="96" r="8" fill="#9ca3af"/>
+              <circle cx="118" cy="96" r="20" fill="#1f2937"/>
+              <circle cx="118" cy="96" r="8" fill="#9ca3af"/>
+              <path d="M-18,70 Q-38,60 -18,46 Q-2,38 8,52 L8,74 Q-4,80 -18,70Z" fill="#9ca3af"/>
+              <circle cx="-10" cy="60" r="10" fill="#d1d5db" stroke="#9ca3af" stroke-width="3"/>
+              <path d="M-18,50 Q-70,10 -120,-4" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
+              <circle cx="-95" cy="10" r="5" fill="#fff"/>
+              <circle cx="-60" cy="18" r="4" fill="#fff"/>
+              <circle cx="-125" cy="-8" r="6" fill="#fff"/>
+            </g>
+            <g transform="translate(500,250)">
+              <polygon points="0,0 -22,40 22,40" fill="#1f7a4d"/>
+              <polygon points="0,25 -28,70 28,70" fill="#1f7a4d"/>
+              <rect x="-5" y="70" width="10" height="18" fill="#8b5a2b"/>
+              <circle cx="0" cy="15" r="4" fill="#f2b705"/>
+              <circle cx="-10" cy="40" r="3" fill="#d62839"/>
+              <circle cx="10" cy="50" r="3" fill="#f2b705"/>
+              <circle cx="0" cy="60" r="3" fill="#d62839"/>
+            </g>
+            <g fill="#ffffff" opacity=".9">
+              <circle cx="90" cy="60" r="5"/><circle cx="180" cy="95" r="4"/><circle cx="300" cy="55" r="5"/>
+              <circle cx="420" cy="85" r="4"/><circle cx="520" cy="50" r="5"/><circle cx="590" cy="120" r="4"/>
+              <circle cx="250" cy="140" r="3"/><circle cx="470" cy="150" r="3"/>
+            </g>
+          </svg>
+        </div>
+        <div class="hero-chip">
+          <span class="ico">📸</span>
+          <span>Фотоотчёт до и после<br><span style="font-weight:500;color:var(--gray);font-size:12.5px">в ВК или MAX</span></span>
+        </div>
       </div>
     </div>
   </div>
@@ -770,60 +920,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
       <div class="step"><div class="step-num">2</div><h3>Расчёт</h3><p>Считаем стоимость по калькулятору и фиксируем её до выезда. Согласуем время.</p></div>
       <div class="step"><div class="step-num">3</div><h3>Выезд</h3><p>Приезжаем в согласованное окно, убираем снег на участке, дорожках и подъезде.</p></div>
       <div class="step"><div class="step-num">4</div><h3>Фотоотчёт</h3><p>Присылаем фото до/после в мессенджер. Принимаете работу, не выходя из дома.</p></div>
-    </div>
-    <div class="cta-row">
-      <a href="#form" class="btn btn-primary">Оставить заявку</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= ОТЗЫВЫ ================= -->
-<section id="reviews">
-  <div class="container">
-    <div class="center">
-      <h2 class="section-title">Отзывы клиентов</h2>
-      <p class="section-sub">Владельцы домов и управляющие поселков — о том, как проходит уборка.</p>
-    </div>
-    <div class="reviews-grid">
-      <article class="review">
-        <div class="review-head"><div class="avatar">АС</div><div><b>Алексей Смирнов</b><span>Истра, участок 12 соток</span></div></div>
-        <div class="stars">★★★★★</div>
-        <p>Заказал разовую чистку после сильного снегопада. Приехали через два часа, убрали участок, дорожки и подъезд. Цена совпала с калькулятором, фотоотчёт прислали в мессенджер.</p>
-        <div class="ba">
-          <div class="ba-item"><div class="ba-cap">До</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#e8f1fb"/><path d="M0,80 Q50,60 100,80 T200,75 L200,120 L0,120Z" fill="#fff"/><rect x="140" y="40" width="40" height="40" fill="#c7d8ee"/><circle cx="60" cy="30" r="4" fill="#fff"/><circle cx="110" cy="20" r="3" fill="#fff"/></svg></div>
-          <div class="ba-item"><div class="ba-cap">После</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#dbeafe"/><path d="M0,90 L200,90 L200,120 L0,120Z" fill="#c7d8ee"/><rect x="140" y="45" width="40" height="40" fill="#e8f1fb"/><path d="M20,100 L180,100" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/></svg></div>
-        </div>
-      </article>
-
-      <article class="review">
-        <div class="review-head"><div class="avatar">ЕК</div><div><b>Елена Ковалёва</b><span>управляющая КП «Лесная поляна»</span></div></div>
-        <div class="stars">★★★★★</div>
-        <p>Берём сезонный абонемент на общие зоны поселка. Ребята выезжают после каждого снегопада, в том числе ночью и в выходные. Отдельное спасибо за фотоотчёты.</p>
-        <div class="ba">
-          <div class="ba-item"><div class="ba-cap">До</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#e8f1fb"/><rect x="20" y="60" width="160" height="40" fill="#fff"/><path d="M0,80 Q60,55 120,80 T200,70 L200,120 L0,120Z" fill="#fff"/></svg></div>
-          <div class="ba-item"><div class="ba-cap">После</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#dbeafe"/><rect x="20" y="65" width="160" height="40" fill="#9ca3af"/><path d="M0,95 L200,95 L200,120 L0,120Z" fill="#e8f1fb"/></svg></div>
-        </div>
-      </article>
-
-      <article class="review">
-        <div class="review-head"><div class="avatar">ДМ</div><div><b>Дмитрий Морозов</b><span>Новорижское шоссе, коттедж</span></div></div>
-        <div class="stars">★★★★★</div>
-        <p>Пользуюсь абонементом второй сезон. Удобно, что не нужно каждый раз звонить: после снегопада просто приезжают и убирают. Цена за сезон получилась заметно ниже.</p>
-        <div class="ba">
-          <div class="ba-item"><div class="ba-cap">До</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#e8f1fb"/><polygon points="40,70 100,35 160,70" fill="#fff"/><rect x="55" y="70" width="90" height="40" fill="#c7d8ee"/><path d="M0,90 Q100,70 200,90 L200,120 L0,120Z" fill="#fff"/></svg></div>
-          <div class="ba-item"><div class="ba-cap">После</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#dbeafe"/><polygon points="40,70 100,35 160,70" fill="#1f6feb"/><rect x="55" y="70" width="90" height="40" fill="#e8f1fb"/><path d="M0,100 L200,100 L200,120 L0,120Z" fill="#e8f1fb"/></svg></div>
-        </div>
-      </article>
-
-      <article class="review">
-        <div class="review-head"><div class="avatar">ОВ</div><div><b>Ольга Ветрова</b><span>дача, 6 соток</span></div></div>
-        <div class="stars">★★★★★</div>
-        <p>Ночью был снегопад, утром оставила заявку — к обеду участок уже чистый. Очень выручили: приехали в срочном режиме, расчистили дорожки и парковку.</p>
-        <div class="ba">
-          <div class="ba-item"><div class="ba-cap">До</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#e8f1fb"/><path d="M0,75 Q80,50 200,80 L200,120 L0,120Z" fill="#fff"/><rect x="140" y="35" width="35" height="35" fill="#c7d8ee"/><circle cx="50" cy="25" r="4" fill="#fff"/><circle cx="100" cy="35" r="3" fill="#fff"/></svg></div>
-          <div class="ba-item"><div class="ba-cap">После</div><svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="#dbeafe"/><rect x="140" y="40" width="35" height="35" fill="#e8f1fb"/><path d="M0,95 L200,95 L200,120 L0,120Z" fill="#c7d8ee"/><path d="M20,105 L120,105" stroke="#9ca3af" stroke-width="6" stroke-linecap="round"/></svg></div>
-        </div>
-      </article>
     </div>
     <div class="cta-row">
       <a href="#form" class="btn btn-primary">Оставить заявку</a>
@@ -1043,7 +1139,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   </div>
 </footer>
 
-<!-- ================= ПЛАВАЮЩИЕ КНОПКИ: ВК и MAX ================= -->
+<!-- ================= ПЛАВАЮЩИЕ КНОПКИ ================= -->
 <div class="float-msg">
   <a class="float-btn float-vk" href="https://vk.ru/id461815913" target="_blank" rel="noopener" aria-label="Написать во ВКонтакте">
     <span class="txt">VK</span>
@@ -1142,7 +1238,7 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   'use strict';
 
   /* ============================================================
-     URL ВАШЕГО ВЕБ-ПРИЛОЖЕНИЯ APPS SCRIPT (уже вставлен)
+     URL ВАШЕГО ВЕБ-ПРИЛОЖЕНИЯ APPS SCRIPT
      ============================================================ */
   var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxx3cdIdB3pObKAzSA427daol3-geiLtdhK6Cv3D8wYaqo_0Y4eeCRB52iqUZkzYS-W/exec';
 
@@ -1170,6 +1266,59 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     return String(s == null ? '' : s)
       .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
       .replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+  }
+
+  /* ================= СНЕГОПАД ================= */
+  function initSnowfall(){
+    var box = document.getElementById('snowfall');
+    if (!box) return;
+    var flakes = ['❄','❅','❆','•'];
+    var count = 36;
+    for (var i = 0; i < count; i++) {
+      var el = document.createElement('i');
+      el.textContent = flakes[i % flakes.length];
+      el.style.left = Math.random() * 100 + '%';
+      el.style.fontSize = (8 + Math.random() * 16) + 'px';
+      el.style.animationDuration = (6 + Math.random() * 10) + 's';
+      el.style.animationDelay = (-Math.random() * 10) + 's';
+      el.style.opacity = (0.35 + Math.random() * 0.55);
+      box.appendChild(el);
+    }
+  }
+
+  /* ================= СНЕЖНЫЙ ЭФФЕКТ НА НАВИГАЦИИ ================= */
+  function initNavSnow(){
+    var links = document.querySelectorAll('.nav a');
+    if (!links.length) return;
+
+    links.forEach(function(link){
+      link.addEventListener('click', function(e){
+        var rect = link.getBoundingClientRect();
+        for (var i = 0; i < 6; i++) {
+          var flake = document.createElement('span');
+          flake.textContent = i % 2 ? '❄' : '❅';
+          flake.style.position = 'fixed';
+          flake.style.left = (rect.left + rect.width / 2) + 'px';
+          flake.style.top = (rect.top + rect.height / 2) + 'px';
+          flake.style.fontSize = (10 + Math.random() * 8) + 'px';
+          flake.style.color = '#9cc4ff';
+          flake.style.pointerEvents = 'none';
+          flake.style.zIndex = '999';
+          flake.style.transition = 'transform .6s ease, opacity .6s ease';
+          document.body.appendChild(flake);
+
+          (function(el){
+            var dx = (Math.random() - 0.5) * 70;
+            var dy = -20 - Math.random() * 40;
+            requestAnimationFrame(function(){
+              el.style.transform = 'translate(' + dx + 'px,' + dy + 'px) rotate(' + (Math.random()*180-90) + 'deg)';
+              el.style.opacity = '0';
+            });
+            setTimeout(function(){ el.remove(); }, 650);
+          })(flake);
+        }
+      });
+    });
   }
 
   /* ================= КАЛЬКУЛЯТОР ================= */
@@ -1293,7 +1442,6 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
     try{ localStorage.setItem(LEADS_KEY, JSON.stringify(arr)); }catch(e){}
   }
 
-  /* ---------- ОТПРАВКА В GOOGLE ТАБЛИЦУ ---------- */
   function sendToGoogle(lead){
     if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.indexOf('http') !== 0) return;
     try{
@@ -1615,6 +1763,8 @@ details .faq-body{padding:0 22px 20px;font-size:15px;color:var(--dark-2)}
   /* ================= ИНИЦИАЛИЗАЦИЯ ================= */
   calc();
   checkHash();
+  initSnowfall();
+  initNavSnow();
 })();
 </script>
 </body>
